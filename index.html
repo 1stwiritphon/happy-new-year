@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="music" src="assets/music.mp3" loop></audio>
+
+<!-- หน้า 1 : Gift -->
+<section class="screen active" id="gift">
+  <h1 class="title">Happy New Year 💖</h1>
+  <img src="assets/gift.png" class="gift">
+  <p class="sub">ของขวัญมาส่งแล้วจ้าา!</p>
+  <button onclick="openGift()">เปิดกล่อง</button>
+</section>
+
+<!-- หน้า 2 : Password -->
+<section class="screen" id="password">
+  <div class="card pink">
+    <h2>กรอกรหัสผ่าน</h2>
+    <p class="hint">คำใบ้ : วันเกิดแฟน</p>
+
+   <div class="pin" onclick="focusPass()">
+  <div class="pin-box"></div>
+  <div class="pin-box"></div>
+  <div class="pin-box"></div>
+  <div class="pin-box"></div>
+  <div class="pin-box"></div>
+  <div class="pin-box"></div>
+</div>
+
+<input id="pass" maxlength="6" inputmode="numeric">
+
+
+    <input id="pass" maxlength="6" inputmode="numeric">
+    <button onclick="checkPass()">ยืนยัน</button>
+    <p id="error"></p>
+  </div>
+</section>
+
+<!-- หน้า 3 : Menu -->
+<section class="screen" id="menu">
+  <h2 class="title">เลือกเมนู</h2>
+
+  <div class="menu-grid">
+    <div class="menu-card" onclick="go('time')">
+      <img src="assets/icons/cherry.png">
+      <p>Time of Love 💖</p>
+    </div>
+
+    <div class="menu-card" onclick="go('letter')">
+      <img src="assets/icons/letter.png">
+      <p>Message to you ✉️</p>
+    </div>
+
+   <div class="menu-card" onclick="go('question')">
+  <img src="assets/icons/cake.png">
+  <p>Question 💕</p>
+</div>
+
+    <div class="menu-card"onclick="go('memories')">
+      <img src="assets/icons/camera.png">
+      <p>Love memories 📸</p>
+    </div>
+  </div>
+</section>
+
+<!-- หน้า 4 : Love Time -->
+<section class="screen" id="time">
+  <div class="card white big">
+    <p>ตั้งแต่วันแรกที่คบกัน</p>
+    <h1 id="days">0</h1>
+
+    <img src="assets/couple.jpg" class="photo">
+
+    <div class="time-row">
+      <div><span id="d">0</span><small>วัน</small></div>
+      <div><span id="h">0</span><small>ชั่วโมง</small></div>
+      <div><span id="m">0</span><small>นาที</small></div>
+      <div><span id="s">0</span><small>วินาที</small></div>
+    </div>
+
+    <button onclick="go('menu')">ปิด</button>
+  </div>
+</section>
+
+<!-- หน้า 5 : Letter -->
+<section class="screen" id="letter">
+  <div class="letter-card">
+    <h3 class="letter-title">💖 Happy New Year 💖</h3>
+
+    <p class="letter-text">
+      ปีนี้เป็นปีแรกที่เราจะได้ข้ามปีไปด้วยกัน<br>
+      ขอบคุณที่เธอเข้ามา และคอยอยู่ข้างๆเค้า<br>
+      ขอบคุณที่ทำให้ทุกๆวันเค้ามีแต่ความสุขนะ 🤍<br><br>
+      ขอบคุณที่ไม่เคยทิ้งกันไปไหน<br>
+      อยู่ข้ามปีต่อ ๆ ไปด้วยกันนะครับ
+    </p>
+
+    <p class="letter-sign">รักทับทิมนะ 💖</p>
+
+    <button onclick="go('menu')" class="back-btn">ปิด</button>
+  </div>
+</section>
+
+<!-- หน้า Question -->
+<section class="screen" id="question">
+  <div class="card white big">
+    <h3 id="q-title">คำถามที่ 1</h3>
+    <p id="q-text"></p>
+    <p id="q-msg" style="min-height:24px;"></p>
+
+    <div class="options">
+      <button class="option" onclick="answer(0)"></button>
+      <button class="option" onclick="answer(1)"></button>
+      <button class="option" onclick="answer(2)"></button>
+      <button class="option" onclick="answer(3)"></button>
+    </div>
+
+    <button onclick="go('menu')">ปิด</button>
+  </div>
+</section>
+
+
+<section class="screen" id="memories">
+  <h2 class="title">Love Memories 📸</h2>
+
+  <div class="memories-wrapper">
+    <button class="nav-btn left" onclick="slideMemories(-1)">‹</button>
+
+    <div class="memories-viewport">
+      <div class="memories-track" id="memoriesTrack">
+        <!-- 12 รูป = 4 ช่วงความทรงจำ -->
+        <div class="memory-card"><img src="assets/memories/1.jpg" onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/2.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/3.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/4.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/5.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/6.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/7.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/8.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/9.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/10.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/11.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/12.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/13.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/14.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/15.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/16.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/17.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/18.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/19.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/20.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/21.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/22.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/23.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/24.jpg"onclick="openLightbox(this)"></div>
+
+        <div class="memory-card"><img src="assets/memories/25.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/26.jpg"onclick="openLightbox(this)"></div>
+        <div class="memory-card"><img src="assets/memories/27.jpg"onclick="openLightbox(this)"></div>
+      </div>
+    </div>
+
+    <button class="nav-btn right" onclick="slideMemories(1)">›</button>
+  </div>
+
+  <!-- กล่องคำอธิบาย -->
+  <div class="memory-caption" id="memoryCaption">
+    <h3 id="captionTitle">💖 ครั้งแรกที่เราได้เจอกัน</h3>
+    <p id="captionText">
+      วันนี้เป็นวันที่เราได้เจอกันตัวจริงครั้งแรก เค้าตื่นเต้นมากเลยนะ เป็นวันที่เค้ามีความสุขมาก แต่ว่าเธอป่วยจนเค้าต้องเช็ดตัวให้ทั้งคืนเลย
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="go('menu')">ปิด</button>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg">
+</div>
+<audio id="bgMusic" loop>
+  <source src="assets/music/love-song.mp3" type="audio/mpeg">
+</audio>
+<script src="script.js"></script>
+</body>
+</html>
